@@ -1,16 +1,21 @@
 // Get the Button and Heading
-let button = document.getElementById("colorBtn");
-let title = document.getElementById("title");
+const button = document.getElementById("colorBtn");
+const title = document.getElementById("title");
 
 // Change Heading Color on Click
 button.addEventListener("click", function (e) {
-    title.style.color = "red";
+    if (title.style.color === "red") {
+        title.style.color = "blue";
+    } else {
+        title.style.color = "red";
+    }
+
     console.log(e.target);
 });
 
 // Get the Name Input and Preview
-let nameInput = document.getElementById("nameInput");
-let preview = document.getElementById("preview");
+const nameInput = document.getElementById("nameInput");
+const preview = document.getElementById("preview");
 
 // Display the Name While Typing
 nameInput.addEventListener("input", function () {
@@ -26,9 +31,9 @@ document.addEventListener("keydown", function (e) {
 
 
 // Get the Form, Email Input and Message
-let form = document.getElementById("myForm");
-let emailInput = document.getElementById("emailInput");
-let message = document.getElementById("message");
+const form = document.getElementById("myForm");
+const emailInput = document.getElementById("emailInput");
+const message = document.getElementById("message");
 
 
 // Handle Form Submission
