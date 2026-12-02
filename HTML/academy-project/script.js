@@ -45,7 +45,7 @@ function getLevelMessage(level) {
 // Test Functions
 // console.log(calculatePrice(10, pricePerHour));
 // console.log(getDiscount(20));
-// console.log(getLevelMessage("beginner"));
+ console.log(getLevelMessage("beginner"));
 
 // Display Academy Registration Status
 const footerInfo = document.getElementById("footerInfo");
