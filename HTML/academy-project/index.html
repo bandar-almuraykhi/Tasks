@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Code Academy</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Website Header -->
+    <header>
+        <h2>Code Academy</h2>
+
+        <!-- Navigation Links -->
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#calculator">Calculator</a>
+            <a href="#register">Register</a>
+        </nav>
+    </header>
+    <!-- Main Content -->
+    <main>
+
+        <!-- Home Section -->
+        <section id="home">
+
+            <h1 id="title">Welcome to Code Academy</h1>
+
+            <p>
+                Learn <strong>programming</strong> and develop
+                your <em>technical skills</em> with our
+                <span class="highlight">online courses</span>.
+            </p>
+
+            <!-- Academy Image -->
+            <img src="images/academy.jpg" alt="Students learning programming" width="500" height="300">
+
+            <!-- Introduction Video -->
+            <video width="500" controls>
+                <source src="images/intro.mp4" type="video/mp4">
+            </video>
+
+        </section>
+        <!-- About Section -->
+        <section id="about">
+
+            <h2>About Us</h2>
+
+            <p>
+                Code Academy is an online academy that helps students
+                learn programming and develop practical technical skills.
+            </p>
+
+            <!-- Learning Paths -->
+            <h4>Learning Paths</h4>
+
+            <ul>
+                <li>Web Development
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </li>
+
+                <li>Python Programming</li>
+                <li>MySQL Database</li>
+                <li>Git &amp; GitHub</li>
+            </ul>
+
+            <!-- External Link -->
+            <a href="https://developer.mozilla.org/" target="_blank">
+                Explore More Learning Resources
+            </a>
+
+        </section>
+        <!-- Courses Section -->
+        <section id="courses">
+
+            <h2>Our Courses</h2>
+
+            <div class="grid-container">
+
+                <!-- HTML Course -->
+                <article class="card">
+                    <h3>HTML Basics</h3>
+                    <p>Learn how to build web pages using HTML.</p>
+                    <p class="price">300 SAR</p>
+                    <button class="choose-btn">Choose</button>
+                </article>
+
+                <!-- CSS Course -->
+                <article class="card">
+                    <h3>CSS Fundamentals</h3>
+                    <p>Learn how to style and design websites.</p>
+                    <p class="price">400 SAR</p>
+                    <button class="choose-btn">Choose</button>
+                </article>
+
+                <!-- JavaScript Course -->
+                <article class="card">
+                    <span class="badge">New</span>
+                    <h3>JavaScript</h3>
+                    <p>Learn how to make websites interactive.</p>
+                    <p class="price">500 SAR</p>
+                    <button class="choose-btn">Choose</button>
+                </article>
+
+                <!-- Python Course -->
+                <article class="card wide-card">
+                    <h3>Python Programming</h3>
+                    <p>Learn programming fundamentals using Python.</p>
+                    <p class="price">600 SAR</p>
+                    <button class="choose-btn">Choose</button>
+                </article>
+
+                <!-- MySQL Course -->
+                <article class="card">
+                    <h3>MySQL Database</h3>
+                    <p>Learn how to create and manage databases.</p>
+                    <p class="price">450 SAR</p>
+                    <button class="choose-btn">Choose</button>
+                </article>
+
+                <!-- Git Course -->
+                <article class="card">
+                    <h3>Git &amp; GitHub</h3>
+                    <p>Learn version control and manage your projects.</p>
+                    <p class="price">250 SAR</p>
+                    <button class="choose-btn">Choose</button>
+                </article>
+
+            </div>
+
+        </section>
+        <!-- Schedule Section -->
+        <section id="schedule">
+
+            <h2>Weekly Schedule</h2>
+
+            <table>
+
+                <!-- Table Head -->
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Course</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <!-- Table Body -->
+                <tbody>
+                    <tr>
+                        <td rowspan="2">Sunday</td>
+                        <td>HTML Basics</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>CSS Fundamentals</td>
+                        <td>12:00 PM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Monday</td>
+                        <td>JavaScript</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tuesday</td>
+                        <td>Python Programming</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>MySQL Database</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Thursday</td>
+                        <td>Git &amp; GitHub</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3">Friday and Saturday: Day off</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+        <!-- Price Calculator Section -->
+        <section id="calculator">
+
+            <h2>Price Calculator</h2>
+
+            <p>Calculate your course price based on the number of hours.</p>
+
+            <!-- Hours Input -->
+            <input type="number" id="hoursInput" placeholder="Number of hours" min="1">
+
+            <!-- Calculate Button -->
+            <button id="calcBtn">Calculate</button>
+
+            <!-- Calculation Result -->
+            <p id="priceResult"></p>
+
+        </section>
+        <!-- Register Section -->
+        <section id="register">
+
+            <h2>Register Now</h2>
+
+            <form id="registerForm">
+
+                <!-- Name Input -->
+                <label for="nameInput">Full Name:</label>
+                <input type="text" id="nameInput" name="name" placeholder="Enter your name" required>
+
+                <br><br>
+
+                <!-- Email Input -->
+                <label for="emailInput">Email:</label>
+                <input type="email" id="emailInput" name="email" placeholder="Enter your email" required>
+
+                <br><br>
+
+                <!-- Password Input -->
+                <label for="passwordInput">Password:</label>
+                <input type="password" id="passwordInput" name="password" placeholder="Enter your password">
+
+                <br><br>
+
+                <!-- Level Selection -->
+                <p>Select your level:</p>
+
+                <input type="radio" id="beginner" name="level" value="beginner">
+                <label for="beginner">Beginner</label>
+
+                <input type="radio" id="intermediate" name="level" value="intermediate">
+                <label for="intermediate">Intermediate</label>
+
+                <input type="radio" id="advanced" name="level" value="advanced">
+                <label for="advanced">Advanced</label>
+
+                <!-- Preferred Days -->
+                <p>Select your preferred days:</p>
+
+                <input type="checkbox" id="sunday" name="days" value="Sunday">
+                <label for="sunday">Sunday</label>
+
+                <input type="checkbox" id="tuesday" name="days" value="Tuesday">
+                <label for="tuesday">Tuesday</label>
+
+                <input type="checkbox" id="thursday" name="days" value="Thursday">
+                <label for="thursday">Thursday</label>
+
+                <br><br>
+
+                <!-- Course Selection -->
+                <label for="courseSelect">Choose a course:</label>
+
+                <select id="courseSelect" name="course">
+                    <option value="HTML Basics">HTML Basics</option>
+                    <option value="CSS Fundamentals">CSS Fundamentals</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Python Programming">Python Programming</option>
+                    <option value="MySQL Database">MySQL Database</option>
+                    <option value="Git &amp; GitHub">Git &amp; GitHub</option>
+                </select>
+
+                <br><br>
+
+                <!-- Notes -->
+                <label for="notes">Notes:</label>
+                <br>
+
+                <textarea id="notes" name="notes" rows="6" cols="40" placeholder="Enter your notes"></textarea>
+
+                <br><br>
+
+                <!-- Register Button -->
+                <button type="submit">Register</button>
+
+                <!-- Live Preview -->
+                <p id="preview"></p>
+
+                <!-- Form Message -->
+                <p id="formMessage"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+    <!-- Website Footer -->
+    <footer>
+
+        <p>Bandar Almuraykhi &copy; 2026</p>
+
+        <!-- Academy Information -->
+        <div id="footerInfo"></div>
+
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#home" class="back-to-top">↑ Top</a>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
