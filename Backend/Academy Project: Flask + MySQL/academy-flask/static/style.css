@@ -1,0 +1,266 @@
+/* Box Sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+}
+
+/* Section Styling */
+section {
+    padding: 30px 20px;
+}
+
+/* Main Heading */
+h1 {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+/* Section Headings */
+h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Course Headings */
+h3 {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+/* Learning Paths Heading */
+h4 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Highlighted Text */
+.highlight {
+    color: hsl(220, 70%, 40%);
+}
+
+/* Home Section */
+#home {
+    text-align: center;
+    background-color: rgb(235, 245, 255);
+}
+
+/* Header Styling */
+header {
+    background-color: #1e3a5f;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Courses Section Background */
+#courses {
+    background-color: rgb(200, 220, 245);
+}
+
+/* Card Styling */
+.card {
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 20px;
+    border: 1px solid #1e3a5f;
+    border-radius: 10px;
+    position: relative;
+}
+
+/* Footer Styling */
+footer {
+    background-color: #1e3a5f;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Circular Academy Image */
+#home img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Course Price */
+.price {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* New Badge */
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: red;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* Course Details Badge */
+.details-badge {
+    position: static;
+    display: inline-block;
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #1e3a5f;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* Navigation Styling */
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Navigation Links */
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Grid Container */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+/* Wide Card */
+.wide-card {
+    grid-column: span 2;
+}
+
+/* Schedule Table Styling */
+#schedule table {
+    border-collapse: collapse;
+}
+
+/* Table Cell Styling */
+#schedule th,
+#schedule td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Responsive Video */
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Button Styling */
+button {
+    padding: 10px 20px;
+    border: 1px solid #1e3a5f;
+    border-radius: 5px;
+    background-color: #1e3a5f;
+    color: white;
+    cursor: pointer;
+}
+
+/* Input Styling */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    padding: 10px;
+    border: 1px solid #1e3a5f;
+    border-radius: 5px;
+}
+
+/* Flash Success Message */
+.flash-success {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+/* Flash Error Message */
+.flash-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+/* Custom 404 Error Page */
+.error-page {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+/* Error Page Heading */
+.error-page h1 {
+    color: #c0392b;
+}
+
+/* Back to Home Link */
+.error-page a {
+    display: inline-block;
+    background-color: #1e3a5f;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* Back to Home Hover Effect */
+.error-page a:hover {
+    background-color: #142840;
+}
+
+/* Responsive Design for Medium Screens */
+@media (max-width: 768px) {
+
+    .grid-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+/* Responsive Design for Small Screens */
+@media (max-width: 480px) {
+
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    .wide-card {
+        grid-column: span 1;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+}
