@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - Code Academy</title>
+
+    <!-- Load External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header>
+        <h2>Code Academy - Admin</h2>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section>
+
+            <h1>Course Registrations</h1>
+
+            <!-- Registrations Table -->
+            <table>
+
+                <!-- Table Headings -->
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course Name</th>
+                    </tr>
+                </thead>
+
+                <!-- Display Registrations Using Jinja -->
+                <tbody>
+                    {% for registration in registrations %}
+                    <tr>
+                        <td>{{ registration.name }}</td>
+                        <td>{{ registration.email }}</td>
+                        <td>{{ registration.course_name }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+            <br>
+
+            <!-- Back to Home Page -->
+            <a href="{{ url_for('home') }}">Back to Home</a>
+
+        </section>
+    </main>
+
+    <!-- Website Footer -->
+    <footer>
+        <p>Bandar Almuraykhi &copy; 2026</p>
+    </footer>
+
+</body>
+
+</html>
