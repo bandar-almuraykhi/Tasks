@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ course.name }} - Code Academy</title>
+
+    <!-- Load External CSS Using Flask url_for -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header>
+        <h2>Code Academy</h2>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section>
+
+            <!-- Display Course Name -->
+            <h1>{{ course.name }}</h1>
+
+            <!-- Display New Course Badge -->
+            {% if course.is_new %}
+            <span class="badge details-badge">New</span>
+            {% endif %}
+
+            <!-- Display Course Description -->
+            <p>{{ course.description }}</p>
+
+            <!-- Display Course Price -->
+            <p class="price">{{ course.price }} SAR</p>
+
+            <!-- Back to Home Page -->
+            <a href="{{ url_for('home') }}">Back to Home</a>
+
+        </section>
+    </main>
+
+    <!-- Website Footer -->
+    <footer>
+        <p>Bandar Almuraykhi &copy; 2026</p>
+    </footer>
+
+</body>
+
+</html>
