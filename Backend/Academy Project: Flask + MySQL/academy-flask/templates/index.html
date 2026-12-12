@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Code Academy</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Load External CSS Using Flask url_for -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Website Header -->
+    <header>
+        <h2>Code Academy</h2>
+
+        <!-- Navigation Links -->
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#calculator">Calculator</a>
+            <a href="#register">Register</a>
+        </nav>
+    </header>
+    <!-- Main Content -->
+    <main>
+
+        <!-- Home Section -->
+        <section id="home">
+
+            <h1 id="title">Welcome to Code Academy</h1>
+
+            <p>
+                Learn <strong>programming</strong> and develop
+                your <em>technical skills</em> with our
+                <span class="highlight">online courses</span>.
+            </p>
+
+            <!-- Load Academy Image Using Flask url_for -->
+            <img src="{{ url_for('static', filename='images/academy.jpg') }}" alt="Students learning programming"
+                width="500" height="300">
+
+            <!-- Load Introduction Video Using Flask url_for -->
+            <video width="500" controls>
+                <source src="{{ url_for('static', filename='images/intro.mp4') }}" type="video/mp4">
+            </video>
+
+        </section>
+        <!-- About Section -->
+        <section id="about">
+
+            <h2>About Us</h2>
+
+            <p>
+                Code Academy is an online academy that helps students
+                learn programming and develop practical technical skills.
+            </p>
+
+            <!-- Learning Paths -->
+            <h4>Learning Paths</h4>
+
+            <ul>
+                <li>Web Development
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </li>
+
+                <li>Python Programming</li>
+                <li>MySQL Database</li>
+                <li>Git &amp; GitHub</li>
+            </ul>
+
+            <!-- External Link -->
+            <a href="https://developer.mozilla.org/" target="_blank">
+                Explore More Learning Resources
+            </a>
+
+        </section>
+        <!-- Courses Section -->
+        <section id="courses">
+
+            <h2>Our Courses</h2>
+
+            <div class="grid-container">
+
+                <!-- Display Courses Dynamically Using Jinja -->
+                {% for course in courses %}
+
+                <article class="card {% if course.name == 'Python Programming' %}wide-card{% endif %}">
+
+                    <!-- Display New Course Badge -->
+                    {% if course.is_new %}
+                    <span class="badge">New</span>
+                    {% endif %}
+
+                    <!-- Display Course Information -->
+                    <h3>{{ course.name }}</h3>
+                    <p>{{ course.description }}</p>
+                    <p class="price">{{ course.price }} SAR</p>
+
+                    <!-- Choose Course Button -->
+                    <button class="choose-btn">Choose</button>
+
+                    <!-- Course Details Link -->
+                    <a href="{{ url_for('course_details', course_id=course.id) }}">Details</a>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+        <!-- Schedule Section -->
+        <section id="schedule">
+
+            <h2>Weekly Schedule</h2>
+
+            <table>
+
+                <!-- Table Head -->
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Course</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <!-- Table Body -->
+                <tbody>
+                    <tr>
+                        <td rowspan="2">Sunday</td>
+                        <td>HTML Basics</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>CSS Fundamentals</td>
+                        <td>12:00 PM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Monday</td>
+                        <td>JavaScript</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tuesday</td>
+                        <td>Python Programming</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>MySQL Database</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Thursday</td>
+                        <td>Git &amp; GitHub</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3">Friday and Saturday: Day off</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+        <!-- Price Calculator Section -->
+        <section id="calculator">
+
+            <h2>Price Calculator</h2>
+
+            <p>Calculate your course price based on the number of hours.</p>
+
+            <!-- Hours Input -->
+            <input type="number" id="hoursInput" placeholder="Number of hours" min="1">
+
+            <!-- Calculate Button -->
+            <button id="calcBtn">Calculate</button>
+
+            <!-- Calculation Result -->
+            <p id="priceResult"></p>
+
+        </section>
+        <!-- Register Section -->
+        <section id="register">
+
+            <h2>Register Now</h2>
+
+            <!-- Display Flask Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <p class="flash-{{ category }}">{{ message }}</p>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <!-- Registration Form -->
+            <form id="registerForm" method="POST" action="{{ url_for('register') }}">
+
+                <!-- Name Input -->
+                <label for="nameInput">Full Name:</label>
+                <input type="text" id="nameInput" name="name" placeholder="Enter your name" required>
+
+                <!-- Live Preview -->
+                <p id="preview"></p>
+                <br><br>
+
+                <!-- Email Input -->
+                <label for="emailInput">Email:</label>
+                <input type="email" id="emailInput" name="email" placeholder="Enter your email" required>
+
+                <br><br>
+
+                <!-- Level Selection -->
+                <p>Select your level:</p>
+
+                <input type="radio" id="beginner" name="level" value="beginner">
+                <label for="beginner">Beginner</label>
+
+                <input type="radio" id="intermediate" name="level" value="intermediate">
+                <label for="intermediate">Intermediate</label>
+
+                <input type="radio" id="advanced" name="level" value="advanced">
+                <label for="advanced">Advanced</label>
+
+                <!-- Preferred Days -->
+                <p>Select your preferred days:</p>
+
+                <input type="checkbox" id="sunday" name="days" value="Sunday">
+                <label for="sunday">Sunday</label>
+
+                <input type="checkbox" id="tuesday" name="days" value="Tuesday">
+                <label for="tuesday">Tuesday</label>
+
+                <input type="checkbox" id="thursday" name="days" value="Thursday">
+                <label for="thursday">Thursday</label>
+
+                <br><br>
+
+                <!-- Course Selection -->
+                <label for="courseSelect">Choose a course:</label>
+
+                <select id="courseSelect" name="course">
+                    <option value="HTML Basics">HTML Basics</option>
+                    <option value="CSS Fundamentals">CSS Fundamentals</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Python Programming">Python Programming</option>
+                    <option value="MySQL Database">MySQL Database</option>
+                    <option value="Git &amp; GitHub">Git &amp; GitHub</option>
+                </select>
+
+                <br><br>
+
+                <!-- Notes -->
+                <label for="notes">Notes:</label>
+                <br>
+
+                <textarea id="notes" name="notes" rows="6" cols="40" placeholder="Enter your notes"></textarea>
+
+                <br><br>
+
+                <!-- Register Button -->
+                <button type="submit">Register</button>
+
+                <!-- Form Message -->
+                <p id="formMessage"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+    <!-- Website Footer -->
+    <footer>
+
+        <p>Bandar Almuraykhi &copy; 2026</p>
+
+        <!-- Academy Information -->
+        <div id="footerInfo"></div>
+
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#home" class="back-to-top">↑ Top</a>
+
+    <!-- Load External JavaScript Using Flask url_for -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
